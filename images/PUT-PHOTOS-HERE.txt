@@ -1,0 +1,2 @@
+Taruh foto Arissa di sini, contoh: arissa.jpg
+Lalu di js/script.js ubah foto:[] menjadi foto:['images/arissa.jpg']

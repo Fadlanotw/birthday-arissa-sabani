@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Untuk Arissa 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aur" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<canvas id="fw" aria-hidden="true"></canvas>
+<canvas id="fin" aria-hidden="true"></canvas>
+<div id="pg"></div>
+<button class="mu" id="mu" aria-label="Matikan musik">🎵</button>
+
+<div id="intro" role="dialog" aria-modal="true" aria-label="Pembuka kejutan">
+  <div class="ib" id="ib" aria-hidden="true"></div>
+  <div class="ist on" id="s1">
+    <div class="ilab">✦ MENGHITUNG HARI ✦</div>
+    <h1 class="ittl">Hari Spesial Arissa<br><em>Segera Tiba</em></h1>
+    <p class="isub">Sesuatu yang indah sedang menunggumu 💜</p>
+    <div class="cd">
+      <div class="cb"><b id="cdD">00</b><small>HARI</small></div><i>:</i>
+      <div class="cb"><b id="cdH">00</b><small>JAM</small></div><i>:</i>
+      <div class="cb"><b id="cdM">00</b><small>MENIT</small></div><i>:</i>
+      <div class="cb"><b id="cdS">00</b><small>DETIK</small></div>
+    </div>
+    <button class="btn" id="i1b">Buka Kejutan</button>
+    <p class="ihint" id="i1h"></p>
+  </div>
+  <div class="ist" id="s2">
+    <div class="ilab">✦ ADA SESUATU UNTUKMU ✦</div>
+    <button class="gift" id="gift" aria-label="Buka kado"><span class="gglow"></span><span class="gbox"></span><span class="glid"><span class="bow"></span></span></button>
+    <p class="isub">Ketuk kadonya</p>
+  </div>
+  <div class="ist" id="s3">
+    <div id="edge" aria-hidden="true"></div>
+    <div class="ilab">✦ SURAT CINTA UNTUKMU ✦</div>
+    <h1 class="ittl">Hari<br>Spesialmu</h1>
+    <p class="isub">Arissa, ada kejutan kecil yang kusiapkan.</p>
+    <button class="btn" id="i3b">Lanjut ♥</button>
+  </div>
+</div>
+
+<div id="gate">
+  <p>Ada sesuatu yang ingin kuberikan untukmu</p>
+  <button class="seal" id="open" aria-label="Buka kejutan">♥</button>
+  <p style="font-size:1rem;font-family:var(--sans);font-style:normal;color:#eadcff99">Ketuk hatinya</p>
+</div>
+
+<main id="main">
+  <section class="sc">
+    <div class="portrait" id="portrait" role="img" aria-label="Foto Arissa"></div>
+    <div id="typed" aria-live="polite"></div>
+    <h1 class="big">Happy 15th<br>Birthday</h1>
+    <div class="name">Arissa Zulaikha</div>
+    <div class="scroll" aria-hidden="true">⌄</div>
+  </section>
+
+  <section class="sc" id="cakeSec">
+    <h2>Buat satu permohonan</h2>
+    <div class="cake" aria-label="Kue dengan 15 lilin">
+      <div class="candles" id="candles"></div>
+      <div class="tier t1"></div><div class="tier t2"></div><div class="plate"></div>
+    </div>
+    <p class="hint" id="hint">Izinkan mikrofon, pejamkan mata, bisikkan harapanmu, lalu tiup lilinnya.</p>
+    <div class="acts">
+      <button class="btn" id="mic">🎤 Tiup lewat mikrofon</button>
+      <button class="btn ghost" id="tap">Ketuk untuk meniup</button>
+    </div>
+  </section>
+
+  <section class="sc" id="sky">
+    <div class="skywrap"><canvas id="heartCv"></canvas><div class="age">15</div></div>
+    <p class="wish">Bintang-bintang menyusun hati ini hanya untukmu. Semoga harapanmu didengar langit.</p>
+  </section>
+
+  <section class="sc" id="lt">
+    <h2>Tulis harapanmu</h2>
+    <p class="hint">Tulis satu harapan, lalu terbangkan sebagai lentera ke langit.</p>
+    <div class="acts"><input id="wi" maxlength="60" placeholder="Aku berharap…" aria-label="Harapanmu"><button class="btn" id="wb">Terbangkan 🏮</button></div>
+  </section>
+
+  <section class="sc" id="bl">
+    <h2>Pecahkan balonnya</h2>
+    <p class="hint">Setiap balon menyimpan satu pesan untukmu.</p>
+    <div class="bls" id="bls"></div>
+    <p class="wish" id="bm" aria-live="polite"></p>
+  </section>
+
+  <section class="sc" id="h3s">
+    <h2>Hati untukmu</h2>
+    <p class="hint">Hati dari ratusan titik cahaya. Putar dengan jarimu.</p>
+    <canvas id="h3" aria-label="Hati 3D yang berputar"></canvas>
+  </section>
+
+  <section class="sc" id="gmx">
+    <h2>Tangkap 15 balon</h2>
+    <p class="hint">Ketuk balon yang melayang naik. Pecahkan 15 balon untuk membuka kejutan.</p>
+    <div class="game" id="game"></div>
+    <div class="sco">Terpecah: <span id="gs">0</span> / 15</div>
+    <div class="acts"><button class="btn" id="gst">🎈 Mulai main</button></div>
+    <p class="wish" id="gw" aria-live="polite"></p>
+  </section>
+
+  <section class="sc" id="fo">
+    <h2>Ramalan usia 15</h2>
+    <p class="hint">Ketuk tombol untuk tahu apa yang menantimu tahun ini.</p>
+    <button class="btn" id="fb">🔮 Buka ramalan</button>
+    <p class="wish" id="ft" aria-live="polite"></p>
+  </section>
+
+  <section class="sc">
+    <h2>15 alasan aku sayang kamu</h2>
+    <div class="rs" id="rs" tabindex="0" aria-label="Geser untuk membaca"></div>
+    <p style="color:var(--orc);font-size:.9rem">Geser ke samping →</p>
+  </section>
+
+  <section class="sc" id="cb">
+    <h2>Kubus cantik untuk Arissa</h2>
+    <p class="hint">Putar kubusnya dengan jari atau kursor.</p>
+    <div class="scene" id="scene"><div class="cube" id="cube"></div></div>
+    <div class="acts"><button class="btn ghost" id="lf">📷 Lihat foto Arissa</button></div>
+    <input id="pf" type="file" accept="image/*" multiple hidden>
+  </section>
+
+  <section class="sc" id="tl">
+    <h2>Perjalanan kita</h2>
+    <div class="tl" id="tl2"></div>
+  </section>
+
+  <section class="sc" id="mem">
+    <h2>Foto kita</h2>
+    <p class="hint">Ketuk fotonya untuk melihat lebih dekat.</p>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <section class="sc" id="vd">
+    <h2>Video ucapan dari suami kamu</h2>
+    <div class="vbox"><video id="vid" controls playsinline preload="metadata"></video><div class="vph" id="vph">🎬<span>Video ucapan segera hadir</span></div></div>
+  </section>
+
+  <section class="sc">
+    <h2>Sudah selama ini kita bersama</h2>
+    <div class="cnt">
+      <div><b id="d">0</b><span>hari</span></div><div><b id="h">0</b><span>jam</span></div>
+      <div><b id="m">0</b><span>menit</span></div><div><b id="s">0</b><span>detik</span></div>
+    </div>
+    <p>sejak 28 Mei 2026, dan aku ingin menambah angkanya terus.</p>
+  </section>
+
+  <section class="sc">
+    <article class="letter">
+      <p>Arissa,</p>
+      <p>Di usia 15 ini aku cuma ingin kamu tahu: kamu berharga, kamu dicintai, dan kamu selalu punya tempat pulang di hatiku.</p>
+      <p>Terima kasih sudah hadir. Semoga tahun ini penuh tawa, mimpi yang terwujud, dan kenangan manis yang kita buat berdua.</p>
+      <p class="sign">Selalu sayang kamu,<br><span id="from">Pacarmu</span> 💜</p>
+    </article>
+  </section>
+
+  <section class="sc" id="sr">
+    <h2>Surat rahasia</h2>
+    <p class="hint">Terkunci. Kuncinya tanggal kita jadian, 8 angka: tanggal, bulan, lalu tahun.</p>
+    <div class="acts"><input id="pin" inputmode="numeric" maxlength="8" placeholder="••••••••" aria-label="Kode surat rahasia"><button class="btn" id="pb">🔓 Buka</button></div>
+    <article class="letter" id="sl" hidden><p id="slt"></p></article>
+    <p class="wish" id="pm" aria-live="polite"></p>
+  </section>
+
+  <section class="sc" id="hg">
+    <h2>Pelukan untukmu</h2>
+    <p class="hint">Tahan tombolnya sampai hatinya penuh.</p>
+    <button class="hugb" id="hugb" aria-label="Tahan untuk memeluk"><span class="fill" id="hfill"></span><span class="hi">🤍</span></button>
+    <p class="wish" id="hgm" aria-live="polite"></p>
+  </section>
+
+  <section class="sc" id="kp">
+    <h2>Kapsul waktu</h2>
+    <p class="hint">Tulis pesan untuk dirimu di usia 16. Pesannya tersimpan di perangkat ini.</p>
+    <textarea id="kt" maxlength="240" rows="3" placeholder="Untuk Arissa usia 16…" aria-label="Pesan kapsul waktu"></textarea>
+    <button class="btn" id="kb">⏳ Simpan di kapsul</button>
+    <p class="wish" id="km" aria-live="polite"></p>
+  </section>
+
+  <section class="sc">
+    <h2>Kirim balik cintamu</h2>
+    <button class="heart" id="love" aria-label="Kirim cinta">♥</button>
+    <p>Cinta terkirim: <strong id="n">0</strong></p>
+  </section>
+  <section class="sc" id="rp">
+    <h2>Balas untukku</h2>
+    <p class="hint">Tulis pesan untuk pacarmu, lalu kirim lewat WhatsApp.</p>
+    <textarea id="rt" maxlength="200" rows="3" placeholder="Tulis pesanmu di sini…" aria-label="Pesan balasan"></textarea>
+    <button class="btn" id="rb">Kirim lewat WhatsApp 💌</button>
+  </section>
+  <section class="sc" id="fn">
+    <h2>Satu hal lagi…</h2>
+    <p class="hint">Kembang api penutup, khusus untukmu.</p>
+    <button class="btn" id="fnb">🎆 Nyalakan kembang api</button>
+  </section>
+  <footer>Dibuat dengan cinta untuk Arissa 💜</footer>
+</main>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto Arissa">
+  <button class="lbx" id="lbx" aria-label="Tutup">✕</button>
+  <div class="lbs" id="lbs"></div>
+  <div class="lbn" id="lbn"></div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
