@@ -46,14 +46,17 @@ async function startMic(){
   try{
     const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
     const ac=new(window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;
-    const wake=()=>{if(ac.state==='suspended'&&ac.resume)ac.resume()};wake();['touchstart','click','pointerdown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+    const wake=()=>{if(ac.state==='suspended'&&ac.resume)ac.resume()};wake();['touchstart','touchend','click','pointerdown','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
     ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.fftSize);let loud=0;
     $('hint').textContent='Mikrofon aktif. Tiup lilinnya, makin kuat tiupanmu makin banyak yang padam 💨';$('mic').textContent='🎤 Mikrofon aktif';
+    let bar=$('lvl');if(!bar){const w=document.createElement('div');w.style.cssText='width:min(260px,70vw);height:8px;border-radius:6px;background:#ffffff22;margin:.7rem auto 0;overflow:hidden';bar=document.createElement('i');bar.id='lvl';bar.style.cssText='display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a7ff,#ff8fd0);transition:width .06s';w.appendChild(bar);$('hint').after(w)}
+    setTimeout(()=>{if(ac.state!=='running'&&!blown)$('hint').textContent='Ketuk layar sekali supaya mikrofon bisa mendengar tiupanmu 👆'},700);
     duck=true;bgSetVol();
     const stop=()=>{st.getTracks().forEach(t=>t.stop());ac.close();duck=false;bgSetVol()};
     let acc=0;
     (function lp(){an.getByteTimeDomainData(d);let s=0;for(const v of d)s+=(v-128)**2;
-      const r=Math.sqrt(s/d.length);
+      let pk=0;for(const v of d)pk=Math.max(pk,Math.abs(v-128));
+      const r=Math.max(Math.sqrt(s/d.length),pk/4);bar.style.width=Math.min(100,r*3)+'%';
       /* makin kuat tiupannya, makin banyak lilin yang padam */
       if(r>8){acc+=r-8;while(acc>=60){const c=document.querySelector('.candle:not(.out)');if(!c)break;c.classList.add('out');acc-=60}check()}
       else acc=Math.max(0,acc-5);
