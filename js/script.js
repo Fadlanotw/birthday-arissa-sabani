@@ -1,4 +1,4 @@
-const CFG={pengirim:'Namamu',mulai:'2026-05-28T00:00:00',lilin:15,wa:'6283891528242',ultah:'2027-01-04T00:00:00+08:00',foto:[],musik:'music/lagu.mp3',video:'video/ucapan.mp4',fotoKubus:['images/kubus1.jpg','images/kubus2.jpg','images/kubus3.jpg','images/kubus4.jpg','images/kubus5.jpg','images/kubus6.jpg'],fotoKita:['images/kita1.jpg','images/kita2.jpg','images/kita3.jpg','images/kita4.jpg','images/kita5.jpg','images/kita6.jpg'],fotoKiri:['images/kiri1.jpg','images/kiri2.jpg','images/kiri3.jpg'],fotoKanan:['images/kanan1.jpg','images/kanan2.jpg','images/kanan3.jpg'],musikUlangtahun:'music/lagu-ulangtahun.mp3'};
+const CFG={pengirim:'Fadlan Ganteng',mulai:'2026-05-28T00:00:00',lilin:15,wa:'6283891528242',ultah:'2027-01-04T00:00:00+08:00',foto:[],musik:'music/lagu.mp3',video:'video/ucapan.mp4',fotoKubus:['images/kubus1.jpg','images/kubus2.jpg','images/kubus3.jpg','images/kubus4.jpg','images/kubus5.jpg','images/kubus6.jpg'],fotoKita:['images/kita1.jpg','images/kita2.jpg','images/kita3.jpg','images/kita4.jpg','images/kita5.jpg','images/kita6.jpg'],fotoKiri:['images/kiri1.jpg','images/kiri2.jpg','images/kiri3.jpg'],fotoKanan:['images/kanan1.jpg','images/kanan2.jpg','images/kanan3.jpg'],musikUlangtahun:'music/lagu-ulangtahun.mp3'};
 /* musik: file lagu latar (ganti dengan lagu favoritmu, taruh di folder music/). wa: nomor WhatsApp-mu tanpa tanda plus, contoh '6281234567890'. foto: contoh ['images/foto1.jpg','images/foto2.jpg'] */
 const $=id=>document.getElementById(id);
 $('from').textContent=CFG.pengirim;
@@ -44,7 +44,7 @@ let micOn=false;
 async function startMic(){
   if(micOn||blown)return;micOn=true;
   try{
-    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
     const ac=new(window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;
     const wake=()=>{if(ac.state==='suspended'&&ac.resume)ac.resume()};wake();['touchstart','click','pointerdown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
     ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.fftSize);let loud=0;
@@ -55,10 +55,10 @@ async function startMic(){
     (function lp(){an.getByteTimeDomainData(d);let s=0;for(const v of d)s+=(v-128)**2;
       const r=Math.sqrt(s/d.length);
       /* makin kuat tiupannya, makin banyak lilin yang padam */
-      if(r>9){acc+=r-9;while(acc>=60){const c=document.querySelector('.candle:not(.out)');if(!c)break;c.classList.add('out');acc-=60}check()}
+      if(r>8){acc+=r-8;while(acc>=60){const c=document.querySelector('.candle:not(.out)');if(!c)break;c.classList.add('out');acc-=60}check()}
       else acc=Math.max(0,acc-5);
       if(!blown)requestAnimationFrame(lp);else stop()})();
-  }catch(e){micOn=false;duck=false;bgSetVol();$('hint').textContent='Mikrofon belum aktif. Izinkan mikrofon di browser lalu ketuk 🎤 lagi, atau ketuk lilinnya ya.'}
+  }catch(e){micOn=false;duck=false;bgSetVol();$('hint').textContent=/FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok|; wv\)/i.test(navigator.userAgent)?'Mikrofon diblokir di browser dalam aplikasi. Buka alamat ini di Chrome atau Safari, izinkan mikrofon, lalu ketuk 🎤. Atau ketuk lilinnya ya.':'Mikrofon belum aktif. Izinkan mikrofon di browser lalu ketuk 🎤 lagi, atau ketuk lilinnya ya.'}
 }
 $('mic').onclick=startMic;
 let micAuto=false;
@@ -91,7 +91,7 @@ function heart(){
 }
 
 /* 15 alasan */
-const R=['Senyummu membuat hariku terang.','Kamu sabar mendengarkan ceritaku.','Tawamu menular ke siapa saja.','Kamu apa adanya, dan itu cukup.','Hal sederhana jadi spesial kalau bersamamu.','Kamu kuat, walau jarang bilang lelah.','Perhatian kecilmu berarti besar.','Kamu membuatku ingin jadi lebih baik.','Suaramu menenangkan hatiku.','Kamu teman cerita terbaikku.','Kamu berani bermimpi tinggi.','Caramu peduli pada orang lain.','Kamu selalu ada saat dibutuhkan.','Rindu padamu terasa manis.','Karena kamu adalah kamu, Arissa.'];
+const R=['Senyum kamuu lucuu bangett.','Kamu sabar hadapinn akuu.','Tawa kamuu gemess bangett.','Kamu apa adanya, dan itu lebh dari cukup.','Hal sederhana jadi spesial bangett kl ada kamuu.','Kamu kuat, walau jarang bilang capee .','Perhatian kecil kamuu berarti bangettt.','Kamu buat akuu ingin jadi lebih baik.','Suara kamuu tenangin hati akuu.','Kamu teman cerita terbaik yang akuu punyaa.','Kamu selaluu punya caraa buat bahagiain akuu.','Cara kamuu memperlakukan orang lainn','Kamu selalu ada saat akuu butuhin kamuuu.','Rindu padamu terasa manis.','Karena kamu adalah kamu, Arissa Sabani.'];
 R.forEach((t,i)=>{const c=document.createElement('div');c.className='rc';c.innerHTML=`<small>Alasan ${i+1} dari 15</small><p>${t}</p>`;$('rs').appendChild(c)});
 
 /* hitung hari bersama */
@@ -151,7 +151,7 @@ $('wb').onclick=()=>{const v=$('wi').value.trim();if(!v){$('wi').focus();return}
 $('wi').onkeydown=e=>{if(e.key==='Enter')$('wb').click()};
 
 /* balon pesan */
-const BM=['Kamu cantik, di luar dan di dalam.','Terima kasih sudah ada di hidupku.','Semoga tahun ini lebih baik dari kemarin.','Aku bangga sama kamu.','Jangan lupa bahagia setiap hari.','Kamu alasan aku sering senyum.','Apa pun mimpimu, aku dukung.','Aku sayang kamu, Arissa.'];
+const BM=['Kamu cantik, di luar dan di dalam hati kamuuu.','Terima kasih sudah ada di hidup akuu yaaa.','Semoga tahun ini lebih baik dari kemarin.','Aku bangga banget sama kamu.','Jangan lupa bahagia setiap hari yaaa.','Kamu alasan aku sering senyum terusss.','Apa pun mimpimu, aku dukung sayanggg.','Aku sayang kamu, Arissa Zulaikha.'];
 BM.forEach((m,i)=>{const b=document.createElement('button');b.className='b';b.style.setProperty('--c',['#8d55d6','#b98af2','#d6b3ff','#ff9ad0'][i%4]);b.style.setProperty('--d',(i*.35)+'s');b.setAttribute('aria-label','Balon '+(i+1));
   b.onclick=()=>{b.classList.add('pop');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26);$('bm').textContent=m;setTimeout(()=>b.style.visibility='hidden',300)};$('bls').appendChild(b)});
 
@@ -237,7 +237,7 @@ let gauto=false;
 new IntersectionObserver(e=>{if(e[0].isIntersecting&&!gauto){gauto=true;gstart()}},{threshold:.5}).observe($('game'));
 
 /* ramalan usia 15 */
-const FT=['Tahun ini kamu akan menemukan keberanian baru.','Ada tawa besar yang menunggumu bulan depan.','Mimpi yang kamu simpan mulai terasa dekat.','Seseorang akan bangga sekali padamu.','Kamu akan belajar hal baru dan menyukainya.','Hari-hari manis sedang dalam perjalanan.','Kamu dikelilingi cinta lebih banyak dari yang kamu kira.','Satu keinginan kecilmu akan terkabul.'];
+const FT=['Kita berduaa nikahh, hahahaha.','Kita berduaa sampai tua nantii.','Kita punya anak yang cantikk.','Kita punya anak yang gantengg.','Kita menjadi satu keluarga yang bahagiaa.','kita mempunyai anak yang sholeh dan saleha.','Kita mempunyaii cucu yang gemess.','Dan kita selamanya sampai maut memisahkan.'];
 $('fb').onclick=()=>{$('ft').textContent=FT[Math.floor(Math.random()*FT.length)];burst(innerWidth/2,innerHeight*.55,34);$('fb').textContent='🔮 Ramal lagi'};
 
 /* penutup kembang api: I Love U Arissa Zulaikha (di atas dan di bawah tulisan) */
@@ -317,17 +317,17 @@ $('fnb').onclick=()=>{finale();birthday()};
 
 /* perjalanan kita (ubah tanggal dan isinya sesukamu) */
 const TL=[
-  {d:'28 Mei 2026',t:'Hari kita jadian',x:'Awal dari semua cerita manis ini.'},
+  {d:'28 Mei 2026',t:'Hari kita jadian',x:'Awal dari semua cerita bahagia kita.'},
   {d:'28 November 2026',t:'Enam bulan bersama',x:'Setengah tahun penuh tawa dan cerita.'},
-  {d:'28 Desember 2026',t:'Tujuh bulan bersama',x:'Satu bulan lagi dari setengah tahun kita, dan rasanya makin sayang.'},
+  {d:'28 Desember 2026',t:'Tujuh bulan bersama',x:'Satu bulan lagi dari setengah tahun kita, dan rasanya makin sayang sama kamuu.'},
   {d:'Hari ini',t:'Ulang tahunmu yang ke-15',x:'Hari paling spesial untuk perempuan paling spesial.'},
-  {d:'Selanjutnya',t:'Masih banyak hari bahagia',x:'Aku mau ada di semuanya.'}];
+  {d:'Selanjutnya',t:'Masih banyak hari bahagia',x:'Aku mau ada kamu didalamnya.'}];
 TL.forEach(t=>{const e=document.createElement('div');e.className='ti';e.innerHTML='<small></small><b></b><p></p>';
   e.children[0].textContent=t.d;e.children[1].textContent=t.t;e.children[2].textContent=t.x;$('tl2').appendChild(e);
   if(!calm){e.classList.add('rv');io.observe(e)}});
 
 /* surat rahasia terkunci */
-const PIN='28052026',SECRET='Arissa, kalau kamu membaca ini, berarti kamu ingat hari yang paling kusyukuri. Terima kasih sudah memilih bersamaku. Aku mungkin tidak selalu pandai bicara, tapi hatiku tahu satu hal: kamu rumahku. Selamat ulang tahun, sayang 💜';
+const PIN='28052026',SECRET='SAYANGGKUUUU CINTAKUUUU SEMESTAKUUU ISTRIKUUUUUU, KL KAMUUU BACAA SURATT INII BERARTII KAMUU INGETT INII HARII PALING SPESIAL BUATT KAMUUU, HARII DIMANAA KAMUU DILAHIRKANN KE DUNIAA INIII SEBAGAII PEREMPUANN YANG LUCUUU BANGETTT, NTAHHH SEBAHAGIAA APAAA MAMA KAMUUU PUNYAA ANAK SEPERTII KAMUU🥺🤍 SEMOGAAA SETIAP LANGKAH KAMUU SELALUU DIMUDAHKAN YAA SAYANGGG, DAN SEMOGAA APAA YANG KAMUU HARAPINN SEGERA TERCAPAIII, OHH IYAAAA KL MISALNYAA HARAPAN ITUU SUDAA TERCAPAI SEMOGAA MASII ADAA AKUU DIDALAMNYAA YANG NEMENINN KAMUUU🤍🤍 SELAMATT ULANG TAHUNN ISTRIKUUUU PANJANGG UMURR, SEHATT TERUSSS, TETAP JADII PEREMPUAN YANG AKUU KENAL DANN SAYANGGG SAMAA AKUUU TERUSSSS 🤍🤍 MAKASIII YAA SAYANGGG BUATT SEMUANNYAAA AKUU BAKAL SELALUU BERUSAHAA BUATT KAMUU BAHAGIAA DENGAN CARA AKUU SENDIRII🤍🤍LOVEUUUU ISTRIKUUUUU MUAAHHHHH 🥺🤍💜💜';
 let unl=false;
 $('pb').onclick=async()=>{
   if($('pin').value===PIN){
@@ -340,7 +340,7 @@ $('pin').onkeydown=e=>{if(e.key==='Enter')$('pb').click()};
 /* pelukan virtual: tahan tombol */
 let hv=0,ht=null,hdone=false;const hb=$('hugb');
 function hstep(){hv=Math.min(100,hv+1.4);$('hfill').style.height=hv+'%';
-  if(hv>=100&&!hdone){hdone=true;clearInterval(ht);$('hgm').textContent='Pelukan terkirim 🤗 Aku peluk kamu erat-erat dari sini, Arissa.';
+  if(hv>=100&&!hdone){hdone=true;clearInterval(ht);$('hgm').textContent='Pelukan terkirim 🤗 Aku peluk kamu erat-erat dari sini, Sayanggg.';
     const r=hb.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);if(navigator.vibrate)navigator.vibrate([60,40,60])}}
 hb.onpointerdown=e=>{e.preventDefault();hv=0;hdone=false;$('hgm').textContent='';clearInterval(ht);ht=setInterval(hstep,40)};
 hb.onpointerup=hb.onpointerleave=hb.onpointercancel=()=>{clearInterval(ht);if(!hdone){hv=0;$('hfill').style.height='0'}};
